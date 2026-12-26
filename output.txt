@@ -1,0 +1,39 @@
+=== Campus Library Manager ===
+
+Items in the catalogue:
+  Book: Python 101 by A. Rao (ID 1)
+  Magazine: National Geographic, issue 245 (ID 2)
+  DVD: Inception, 148 min (ID 3)
+
+--- 1. Borrowing ---
+Alice borrowed: Book: Python 101 by A. Rao (ID 1)
+Could not borrow: 'Python 101' is already borrowed.
+Bob borrowed: Magazine: National Geographic, issue 245 (ID 2)
+Could not borrow: Bob has reached the borrow limit of 1 item.
+Alice currently has: ['Python 101']
+Bob currently has: ['National Geographic']
+
+--- 2. Returning ---
+Alice returned 'Python 101'. Late fee: Rs 6
+Could not return: Alice has not borrowed 'Inception'.
+Bob returned 'National Geographic'. Late fee: Rs 0
+Alice currently has: []
+Bob currently has: []
+
+--- 3. Late fees (polymorphism) ---
+Book: Python 101 by A. Rao (ID 1) -> late fee for 3 days: Rs 6
+Magazine: National Geographic, issue 245 (ID 2) -> late fee for 3 days: Rs 3
+DVD: Inception, 148 min (ID 3) -> late fee for 3 days: Rs 15
+
+--- 4. Shared class attribute ---
+Total items created: 3
+Same count via LibraryItem: 3
+
+--- 5. Encapsulation ---
+Could not read private attribute: 'Book' object has no attribute '__available'
+Book available? True
+Magazine available? True
+DVD available? True
+
+--- 6. Abstract parent class ---
+Could not create LibraryItem: Can't instantiate abstract class LibraryItem without an implementation for abstract method 'late_fee'
