@@ -62,17 +62,3 @@ Member
 ```
 
 `LibraryItem` stores the title, id, and private availability flag. Child classes call `super().__init__(title, item_id)` and implement `late_fee()` with their own daily rate. `Member.borrow()` and `Member.return_item()` update both the member's list and the item's availability.
-
-## Reflection
-
-### Why is `LibraryItem` abstract, and what happens if `DVD` forgets to write `late_fee()`?
-
-`LibraryItem` is abstract because a generic library item has no single late-fee rule; books, magazines, and DVDs each charge a different daily rate. Marking `late_fee()` with `@abstractmethod` forces every child class to supply that method. If `DVD` forgot to implement `late_fee()`, Python would refuse to create a `DVD` object and raise a `TypeError`.
-
-### What happens when you read `item.__available` from outside the class, and why do we use `is_available()` instead?
-
-Reading `item.__available` from outside the class raises an `AttributeError` because Python name-mangling hides attributes that start with `__`. The real stored name is `_LibraryItem__available`, so outside code cannot reach the flag by the original name. `is_available()` is the public method that returns the current value without letting callers change it directly.
-
-### What is the difference between `LibraryItem.total_items` and `self.title`?
-
-`LibraryItem.total_items` is a class attribute: one shared counter that increases whenever any `LibraryItem` (or child) object is created. `self.title` is an instance attribute: each book, magazine, or DVD has its own title stored on that object. Changing one item's title does not affect other items, but every item sees the same `total_items` count.
